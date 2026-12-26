@@ -1,0 +1,631 @@
+/* Police arrondie proche de celle du jeu */
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,600&display=swap");
+
+/* ---------- Couleurs de l'interface ---------- */
+:root {
+    --fond-haut: #32b3da;
+    --fond-bas: #2ea7cb;
+    --panneau: #acd9e2;
+    --panneau-clair: #b9e4ec;
+    --case: #d2efe9;
+    --selection: #eaf399;
+    --jaune: #f3e535;
+    --jaune-ombre: #d6c92c;
+    --menthe: #78f0bf;
+    --menthe-ombre: #62cfa2;
+    --rose: #de5c8a;
+    --rose-ombre: #b94a72;
+    --bleu: #4a92ce;
+    --bleu-clair: #55a8ed;
+    --bleu-fonce: #0b7399;
+    --texte: #2f3336;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: var(--fond-bas);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: "Open Sans", "Noto Sans", "Segoe UI", sans-serif;
+    font-weight: 600;
+    background: linear-gradient(var(--fond-haut), var(--fond-bas));
+    color: var(--texte);
+    line-height: 1.5;
+}
+
+a {
+    color: var(--texte);
+    text-decoration: none;
+}
+
+a:hover {
+    color: #b0305f;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+/* ---------- Barre de défilement bleue ---------- */
+::-webkit-scrollbar {
+    width: 18px;
+    height: 18px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--panneau);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, var(--bleu-clair), var(--bleu) 30%, var(--bleu) 70%, var(--bleu-clair));
+    border: 2px solid var(--bleu-fonce);
+    border-radius: 12px;
+}
+
+/* ---------- Logo (reste en haut de la page) ---------- */
+.logo_zone {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 10px 20px;
+    background-color: var(--fond-haut);
+    box-shadow: 0 3px 8px rgba(11, 115, 153, 0.35);
+    text-align: center;
+}
+
+.logo {
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 1px;
+}
+
+.logo:hover {
+    color: white;
+}
+
+.slogan {
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* ---------- En-tête ---------- */
+.header {
+    position: relative;
+    z-index: 100;
+    padding: 20px;
+}
+
+.haut_droite {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.hp1, .hp2, .hi1, .hi2, .hi3, .hi4 {
+    padding: 5px 16px;
+    border-radius: 16px;
+    background-color: var(--case);
+    box-shadow: 0 3px 0 rgba(11, 115, 153, 0.3);
+}
+
+.hp1:hover, .hp2:hover, .hi1:hover, .hi2:hover, .hi3:hover, .hi4:hover {
+    background-color: var(--selection);
+    color: var(--texte);
+}
+
+/* ---------- Onglets du menu ---------- */
+.buttons_vie {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu > li {
+    position: relative;
+}
+
+.bv1, .bv2, .bv3 {
+    display: block;
+    min-width: 160px;
+    padding: 4px 24px 6px;
+    border-radius: 20px;
+    background-color: var(--menthe);
+    box-shadow: inset 0 -5px 0 var(--menthe-ombre);
+    font-size: 1.3rem;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* L'onglet survolé devient jaune, comme "Extracteurs" */
+.menu > li:hover > a,
+.menu > li:focus-within > a {
+    background-color: var(--jaune);
+    box-shadow: inset 0 -5px 0 var(--jaune-ombre);
+    color: var(--texte);
+}
+
+.sous_menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    min-width: 100%;
+    width: max-content;
+    max-width: 340px;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    background-color: var(--panneau);
+    border: 2px solid var(--panneau-clair);
+    border-radius: 16px;
+    box-shadow: 0 6px 16px rgba(11, 60, 80, 0.35);
+}
+
+.menu > li:hover .sous_menu,
+.menu > li:focus-within .sous_menu {
+    display: block;
+}
+
+.sous_menu li + li {
+    margin-top: 6px;
+}
+
+.sous_menu li a {
+    display: block;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background-color: var(--case);
+    font-size: 0.95rem;
+}
+
+.sous_menu li a:hover {
+    background-color: var(--selection);
+    color: var(--texte);
+}
+
+/* ---------- Images défilantes ---------- */
+.img_defil {
+    position: relative;
+    height: 500px;
+    margin: 10px 20px 20px;
+    overflow: hidden;
+    border: 8px solid var(--case);
+    border-radius: 20px;
+    background-color: var(--panneau);
+    box-shadow: 0 4px 0 rgba(11, 115, 153, 0.3);
+}
+
+.img_defil img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: cycleImages 16s infinite ease-in-out; /* 4 images x 4 secondes */
+}
+
+.img_defil img:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.img_defil img:nth-child(2) {
+    animation-delay: 4s;
+}
+
+.img_defil img:nth-child(3) {
+    animation-delay: 8s;
+}
+
+.img_defil img:nth-child(4) {
+    animation-delay: 12s;
+}
+
+@keyframes cycleImages {
+    0% {
+        opacity: 0;
+    }
+    5% {
+        opacity: 1;
+    }
+    25% {
+        opacity: 1;
+    }
+    30% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+#recherche {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    width: 40%;
+    min-width: 220px;
+    height: 60px;
+    padding: 0 28px;
+    border: 4px solid white;
+    border-radius: 30px;
+    background-color: var(--case);
+    color: var(--texte);
+    font: inherit;
+    font-size: 1.2rem;
+    box-shadow: 0 5px 14px rgba(11, 60, 80, 0.4);
+}
+
+#recherche:focus {
+    outline: none;
+    background-color: var(--selection);
+}
+
+::placeholder {
+    color: #4f666c;
+    opacity: 1;
+}
+
+/* ---------- Gros boutons sous les images ---------- */
+.boutons_img_defil {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 20px;
+}
+
+.boutons_img_defil a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 170px;
+    height: 140px;
+    border-radius: 18px;
+    background-color: var(--case);
+    box-shadow: 0 5px 0 rgba(11, 115, 153, 0.35);
+    font-size: 1.1rem;
+    text-align: center;
+    transition: transform 0.15s, background-color 0.15s;
+}
+
+.boutons_img_defil a:hover {
+    background-color: var(--selection);
+    color: var(--texte);
+    transform: translateY(-4px);
+}
+
+.bid {
+    color: #b0305f;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+/* ---------- Panneaux ---------- */
+.bloc {
+    margin: 30px 20px;
+    padding: 20px;
+    border: 2px solid rgba(47, 51, 54, 0.12);
+    border-radius: 18px;
+    background: linear-gradient(var(--panneau-clair), var(--panneau) 120px);
+}
+
+.titre_bloc {
+    margin-bottom: 18px;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.grille {
+    display: grid;
+    gap: 16px;
+}
+
+.grille2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.grille3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.grille4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* ---------- Cartes ---------- */
+.carte {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 16px;
+    background-color: var(--case);
+    text-align: center;
+    transition: transform 0.15s, background-color 0.15s;
+}
+
+.carte:hover {
+    background-color: var(--selection);
+    transform: translateY(-4px);
+}
+
+.carte img, .img_vide {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border: 5px solid white; /* contour blanc façon autocollant */
+    border-radius: 14px;
+}
+
+.img_vide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--panneau);
+}
+
+.carte h2, .carte h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.carte p {
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.tag {
+    align-self: center;
+    padding: 3px 12px;
+    border-radius: 12px;
+    background-color: var(--menthe);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+/* ---------- Liste "Choses à faire" ---------- */
+.liste_events {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.liste_events li {
+    display: grid;
+    grid-template-columns: 160px 1fr 190px 130px;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background-color: var(--case);
+}
+
+.liste_events li:hover {
+    background-color: var(--selection);
+}
+
+.date {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.heure {
+    padding: 3px 12px;
+    border-radius: 12px;
+    background-color: var(--panneau-clair);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* ---------- Champs de formulaire ---------- */
+.formulaire_carte input,
+.formulaire_carte select,
+.formulaire_contact input,
+.formulaire_contact select,
+.formulaire_contact textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 3px solid transparent;
+    border-radius: 14px;
+    background-color: var(--case);
+    color: var(--texte);
+    font: inherit;
+}
+
+.formulaire_carte input:focus,
+.formulaire_carte select:focus,
+.formulaire_contact input:focus,
+.formulaire_contact select:focus,
+.formulaire_contact textarea:focus {
+    outline: none;
+    border-color: var(--bleu);
+    background-color: white;
+}
+
+/* ---------- Boutons roses, comme "Fabriquer" ---------- */
+.formulaire_carte button,
+.formulaire_contact button,
+.bouton_lien {
+    min-width: 210px;
+    padding: 8px 28px 12px;
+    border: none;
+    border-radius: 24px;
+    background-color: var(--rose);
+    box-shadow: inset 0 -5px 0 var(--rose-ombre);
+    color: white;
+    font: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+}
+
+.formulaire_carte button:hover,
+.formulaire_contact button:hover,
+.bouton_lien:hover {
+    background-color: #cf4c7b;
+    color: white;
+}
+
+.formulaire_carte button:active,
+.formulaire_contact button:active,
+.bouton_lien:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 -2px 0 var(--rose-ombre);
+}
+
+#carte > p {
+    text-align: center;
+    font-style: italic;
+}
+
+.formulaire_carte {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.formulaire_carte input,
+.formulaire_carte select {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+    margin: 40px 20px 20px;
+    padding: 24px;
+    border: 2px solid rgba(47, 51, 54, 0.12);
+    border-radius: 18px;
+    background: linear-gradient(var(--panneau-clair), var(--panneau) 120px);
+}
+
+.pied_titre {
+    margin-bottom: 8px;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.pied > .pied_titre {
+    font-size: 1.7rem;
+    text-align: center;
+}
+
+.formulaire_contact {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.champ_large {
+    grid-column: 1 / -1;
+}
+
+.formulaire_contact textarea {
+    resize: vertical;
+}
+
+.formulaire_contact button {
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
+.pied_infos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.pied_infos > div {
+    padding: 16px;
+    border-radius: 14px;
+    background-color: var(--case);
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Tablettes ---------- */
+@media (max-width: 1000px) {
+    .grille3, .grille4, .pied_infos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .liste_events li {
+        grid-template-columns: 1fr auto;
+    }
+}
+
+/* ---------- Téléphones ---------- */
+@media (max-width: 600px) {
+    .logo {
+        font-size: 1.9rem;
+    }
+
+    .img_defil {
+        height: 280px;
+    }
+
+    .bv1, .bv2, .bv3 {
+        min-width: 0;
+        padding: 4px 16px 6px;
+        font-size: 1.05rem;
+    }
+
+    .grille2, .grille3, .grille4, .pied_infos, .formulaire_contact, .liste_events li {
+        grid-template-columns: 1fr;
+    }
+
+    .tag, .heure {
+        justify-self: start;
+    }
+}
